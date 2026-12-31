@@ -1,0 +1,71 @@
+<!doctype html><html lang="it"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Legendae · Tastiera numismatica</title>
+<link rel="stylesheet" href="legendae.css">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px 4vw 42px;max-width:1440px;background:#f6f4ee;color:#183933;font:15px/1.5 system-ui}header,nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1{font:48px Georgia;margin:0;letter-spacing:-2px}small,h2{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:#815132}h2{margin:0 0 8px}button,select,input,textarea{font:inherit;color:inherit;background:#fffefa;border:1px solid #c9cdc3;border-radius:6px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover:enabled,button.selected{border-color:#24634f;background:#ecf4ec}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a36624}#copy{background:#174b40;color:white;border-color:#174b40}#copy:hover{background:#216650}#sample{display:block;width:100%;height:119px;font-size:clamp(24px,3.1vw,41px);line-height:1.5;padding:13px 18px;margin-bottom:11px}#editor{margin-bottom:24px}label{font-size:14px}#status{color:#775032}#bar{border-top:1px solid #c9cdc3;padding:18px 0 10px}#q{flex:1;min-width:168px}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;align-content:start}#cards button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;padding:10px 4px;font-size:13px;overflow-wrap:anywhere}#cards i{font-style:normal;display:block;font-size:44px;line-height:1.42;min-height:63px}#cards em{font:11px monospace;color:#805037}#detail{background:#e6ebe2;border-radius:7px;padding:17px;align-self:start;position:sticky;top:10px;overflow-wrap:anywhere}#detail i{display:block;font-style:normal;text-align:center;font-size:78px;line-height:1.6}main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}nav{margin-bottom:13px}#count{margin-right:auto}a{color:#174b40}summary{cursor:pointer}footer{border-top:1px solid #c9cdc3;margin-top:25px;padding-top:14px;font-size:14px}#detail p{margin:9px 0}#detail code{font-size:12px}#status{font-size:13px}@media(max-width:760px){main{grid-template-columns:1fr}#detail{position:static;grid-row:1}#detail i{float:left;font-size:42px;margin-right:15px}body{padding:14px}#cards{grid-template-columns:repeat(auto-fill,minmax(106px,1fr))}#cards i{font-size:36px}h1{font-size:39px}}
+</style></head><body>
+<header><div><small>DeaMoneta　/　Tastiera numismatica　·　1.0</small><h1>Legendae</h1></div><div class=flex><select id=examples aria-label="Esempio"><option>Roman Republic · Latino</option><option>Alexander · Greco</option><option>Baktria · Greco</option><option>Baktria · Kharoṣṭhī</option><option>Brāhmī</option></select><select id=face aria-label="Carattere"><option value="">Regular</option><option value=crawford>Crawford</option><option value=simboli>Symbols + Regular</option></select></div></header>
+<section id=editor><textarea id=sample class=legenda spellcheck=false dir=auto aria-label="Legenda"></textarea>
+<div class=flex><button id=copy>Copia legenda</button><button id=export>Salva con ID</button><button id=load>Apri JSON</button><input type=file accept=".json" hidden id=file><button id=clear>Svuota</button><label><input id=liga type=checkbox checked> Legature</label><label><input id=closed type=checkbox> P chiusa</label><span role=status id=status></span></div></section>
+<div id=bar class=flex><select id=series aria-label="Repertorio"><option value=rrc>Roman Republic</option><option value=hellenistic>Hellenistic</option><option value=unicode>Caratteri Unicode</option></select>
+<select id=section aria-label="Sezione ellenistica"><option value=all>Tutte le sezioni</option><option value=pella>Alexander · Price</option><option value=bigr>Baktria · BIGR</option><option value=segni>Segni figurati</option><option value=greek>Legature greche</option></select>
+<input id=q type=search placeholder="Cerca segno, lettere, ID o U+…" aria-label="Cerca segno"><input id=type type=search size=18 aria-label="Tipo di catalogo"><button id=reset>Azzera filtri</button></div>
+<nav><span id=count></span><button id=prev>← Precedenti</button><button id=next>Successivi →</button></nav>
+<main><div id=cards></div><aside id=detail></aside></main>
+<footer><details><summary>Uso, codifica e fonti</summary>
+<p>Seleziona il punto di inserimento nella legenda e premi un segno. Usa «Salva con ID» per conservare la trascrizione e gli identificativi dei segni privati. Per incollare in un documento applica Legendae. Le lettere legate contengono U+0361. La P latina aperta ha una variante chiusa nel set ss01.</p>
+<p>Il campo Tipo richiede il numero completo. Il numero del tipo Price è indipendente dal numero del monogramma. Il monogramma Price 66 e la variante Bopearachchi 174v non sono disponibili. Le somiglianze fra varianti non implicano identità di zecca. Le attribuzioni dubbie richiedono verifica sulla fonte.</p>
+<p><a href="https://numismatics.org/pella/symbols">ANS PELLA</a> · <a href="https://numismatics.org/bigr/symbols">ANS BIGR</a> · ALTAR · RSA · Crawford. Font derivati da Noto, SIL OFL 1.1. I testi inseriti rimangono sul dispositivo.</p></details></footer>
+<script id=data type=application/json>@@DATA@@</script>
+<script>
+'use strict';
+const {rows,samples}=JSON.parse(document.querySelector('#data').textContent);
+const el=id=>document.getElementById(id),box=el('sample'),series=el('series'),q=el('q'),typeField=el('type'),statusNode=el('status');
+const privateRows=rows.filter(r=>r[0]!=='unicode'&&!['rrc','greek'].includes(r[0]));
+const byChar=new Map(privateRows.map(r=>[r[4],r[0]+':'+r[1]])),byID=new Map([...byChar].map(([ch,id])=>[id,ch]));
+function encode(text){
+ const parts=[];
+ for(const ch of text){
+  if(byChar.has(ch))parts.push({id:byChar.get(ch)});
+  else if(/[\uE000-\uF8FF]/u.test(ch))throw Error('Segno privato sconosciuto');
+  else if(typeof parts.at(-1)==='string')parts[parts.length-1]+=ch;
+  else parts.push(ch);
+ }
+ return {format:'legendae/1',parts}
+}
+function decode(doc){
+ if(!['tituli/1','legendae/1'].includes(doc.format)||!Array.isArray(doc.parts))throw Error('Formato non riconosciuto');
+ return doc.parts.map(p=>{if(typeof p==='string'&&!/[\uE000-\uF8FF]/u.test(p))return p;
+ if(!byID.has(p?.id))throw Error('ID non disponibile in questa edizione. Documento non caricato.');return byID.get(p.id)}).join('')
+}
+let offset=0;
+function example(){let i=el('examples').selectedIndex;box.value=samples[i];series.value=['rrc','hellenistic','hellenistic','hellenistic','unicode'][i];el('section').value=['all','pella','bigr','bigr','all'][i];reset();box.setSelectionRange(box.value.length,box.value.length)}
+function reset(){q.value=typeField.value='';statusNode.textContent='';el('detail').textContent='Scegli un segno per inserirlo nella legenda e vedere la scheda.';render()}
+function preview(r){const g=document.createElement('i');g.className='legenda '+el('face').value;g.textContent=(/^\p{M}/u.test(r[4])?'◌':'')+r[4];return g}
+function insert(r,button){
+ box.setRangeText(r[4],box.selectionStart,box.selectionEnd,'end');let panel=el('detail');
+ panel.replaceChildren(preview(r));document.querySelector('.selected')?.classList.remove('selected');button.classList.add('selected');
+ const field=(kind,text)=>{let node=document.createElement(kind);node.textContent=text;panel.append(node)};
+ field('h2',r[2]);field('code',r[7]+' · '+r[1]);
+ if(r[3])field('p',r[3]);
+ if(r[5])field('p',(r[0]==='rrc'?'RRC ':'Price ')+r[5]);
+ if(r[6]){let a=document.createElement('a');a.href=r[6];a.textContent='Scheda ANS ↗';a.target='_blank';a.rel='noopener';panel.append(a)}
+ statusNode.textContent='Segno inserito'
+}
+function render(start=0){
+ offset=start;let term=q.value.toUpperCase().trim(),num=typeField.value.trim().toUpperCase();
+ const hel=series.value==='hellenistic',section=el('section');
+ section.hidden=!hel;
+ typeField.hidden=hel?['greek','bigr'].includes(section.value):series.value==='unicode';
+ typeField.placeholder=series.value==='rrc'?'Tipo RRC · 244/1':'Tipo Price · 446';
+ const hits=rows.filter(r=>(hel?['pella','bigr','segni','greek'].includes(r[0])&&(section.value==='all'||r[0]===section.value):r[0]===series.value)&&(!num||r[5].toUpperCase().split(' ').includes(num))&&(!term||(/^\d+$/.test(term)&&['pella','bigr'].includes(r[0])?r[1].split('.').pop()===term:[r[1],r[2],r[3],r[3].replaceAll(' ',''),r[7],r[4]].join(' ').toUpperCase().includes(term))));
+ let end=Math.min(start+36,hits.length);el('count').textContent=hits.length?(start+1)+'–'+end+' di '+hits.length:'Nessuna corrispondenza';el('prev').disabled=!start;el('next').disabled=end===hits.length;el('cards').replaceChildren();
+ for(let r of hits.slice(start,end)){let b=document.createElement('button'),s=document.createElement('em');s.textContent=r[7];b.append(preview(r),r[2],s);b.onclick=()=>insert(r,b);el('cards').append(b)}
+}
+el('prev').onclick=()=>render(offset-36);el('next').onclick=()=>render(offset+36);series.onchange=el('reset').onclick=()=>{el('section').value='all';reset()};el('section').onchange=reset;q.oninput=typeField.oninput=()=>render();el('examples').onchange=example;
+el('clear').onclick=()=>{box.value='';box.focus()};el('closed').onchange=e=>box.style.fontFeatureSettings=e.target.checked?'"ss01"':'normal';el('liga').onchange=e=>box.style.fontVariantLigatures=e.target.checked?'common-ligatures':'none';
+el('face').onchange=e=>{box.className='legenda '+e.target.value;render(offset)};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(box.value);statusNode.textContent='Copiata'}catch{box.select();statusNode.textContent='Usa ⌘C o Ctrl+C'}};
+el('export').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(encode(box.value),null,2)],{type:'application/json'}));a.download='legenda.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){statusNode.textContent=e.message}};
+el('load').onclick=()=>el('file').click();el('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());box.value=decode(data);statusNode.textContent='Legenda caricata'}catch(err){statusNode.textContent=err.message}finally{e.target.value=''}};
+example()
+</script></body></html>

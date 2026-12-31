@@ -1,0 +1,8 @@
+DeaMoneta Legendae 1.0
+Noto Serif Regular e Noto Sans Light. Copyright 2015-2021 Google LLC.
+Noto Sans Brahmi, Kharoshthi e Phoenician. Copyright 2022 The Noto Project Authors.
+Sottoinsiemi e modifiche, SIL Open Font License 1.1. Vedi OFL.txt.
+Monogrammi ANS PELLA e BIGR. https://numismatics.org/pella/symbols e https://numismatics.org/bigr/symbols
+Dati PELLA dell'American Numismatic Society, ODbL 1.0. https://opendatacommons.org/licenses/odbl/1-0/
+Segni figurati secondo ALTAR. Legature da RRC.
+Le attribuzioni e i numeri di tipo sono riferimenti di catalogo. Per usi esterni verificare i diritti sui materiali di partenza.

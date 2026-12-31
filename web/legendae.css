@@ -1,0 +1,6 @@
+@font-face{font-family:'DeaMoneta Legendae';src:url('Legendae.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DeaMoneta Legendae Crawford';src:url('Legendae-Crawford.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DeaMoneta Legendae Symbols';src:url('Legendae-Symbols.woff2') format('woff2');font-display:swap}
+.legenda{font-family:'DeaMoneta Legendae',serif;font-variant-ligatures:common-ligatures;font-kerning:normal;font-synthesis:none;letter-spacing:normal}
+.crawford{font-family:'DeaMoneta Legendae Crawford','DeaMoneta Legendae',sans-serif}
+.simboli{font-family:'DeaMoneta Legendae Symbols','DeaMoneta Legendae',serif}

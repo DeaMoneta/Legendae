@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite Legendae and the catalogue identifiers of the signs used in your work."
+type: software
+title: "Legendae. An Open Typeface and Repertory of Ancient Numismatic Symbols and Monograms"
+authors:
+  - family-names: Moretti
+    given-names: Lorenzo
+    affiliation: DeaMoneta
+version: "1.0.0"
+repository-code: "https://github.com/DeaMoneta/Legendae"
+keywords:
+  - numismatics
+  - epigraphy
+  - coin legends
+  - monograms
+  - OpenType

@@ -1,6 +1,6 @@
 # DeaMoneta Legendae 1.0
 
-[Tastiera e ricerca dei simboli su DeaMoneta](https://www.deamoneta.com/legendae.html) · [Come citare Legendae](CITATION.cff)
+[Tastiera e ricerca dei simboli su DeaMoneta](https://www.deamoneta.com/legendae) · [Come citare Legendae](CITATION.cff)
 
 ## Impaginazione
 

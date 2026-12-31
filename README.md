@@ -7,7 +7,7 @@ Lorenzo Moretti · DeaMoneta
 
 Transcribe a coin legend, find a monogram by catalogue number and carry the result from a research database into print or a web page.
 
-**Version 1.0.0** · [Try the keyboard and search the repertory](https://www.deamoneta.com/legendae.html) · [Download the fonts and guide](https://www.deamoneta.com/fonts/legendae/Legendae-1.0.0.zip)
+**Version 1.0.0** · [Try the keyboard and search the repertory](https://www.deamoneta.com/legendae) · [Download the fonts and guide](https://www.deamoneta.com/fonts/legendae/Legendae-1.0.0.zip)
 
 [Italian guide](LEGGIMI.md) · [Specimen PDF](Catalogo.pdf) · [Character table](Simboli.csv) · [Citation](CITATION.cff)
 

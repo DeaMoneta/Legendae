@@ -1,10 +1,12 @@
-# DeaMoneta Legendae 1.0
+# DeaMoneta Legendae 1.1
 
 [Tastiera e ricerca dei simboli su DeaMoneta](https://www.deamoneta.com/legendae) · [Come citare Legendae](CITATION.cff)
 
 ## Impaginazione
 
-Installa i tre file della cartella `font`. Nei documenti precedenti seleziona la nuova famiglia e verifica gli a capo.
+Installa i sei file della cartella `font`. Se hai già installato la versione 1.0, aggiungi solo i tre file `-Bold.ttf`. I Regular restano identici. In Word usa il comando Grassetto e in InDesign scegli lo stile Bold della stessa famiglia. Verifica gli a capo dopo aver cambiato peso.
+
+Nella tastiera **Grassetto** cambia la legenda, la griglia e il dettaglio del segno. «Copia legenda» trasferisce testo semplice. Il file JSON conserva la trascrizione e gli identificativi. Scegli il peso nel documento di destinazione. Sul web usa `font-weight: 700` con il foglio di stile aggiornato. A pagina 50 del catalogo trovi il confronto tra i pesi.
 
 | Famiglia | Uso |
 | --- | --- |

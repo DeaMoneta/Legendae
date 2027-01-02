@@ -6,6 +6,8 @@ os.chdir(ROOT/'src')
 if len(sys.argv)==1:
     for face in ('Regular','Crawford','Symbols'):
         subprocess.run([sys.executable,'build.py',face],check=True)
+    from bold import build
+    build()
     sys.exit()
 style=sys.argv[1]
 assert style in ('Regular','Crawford','Symbols')

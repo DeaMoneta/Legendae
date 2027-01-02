@@ -7,7 +7,7 @@ Lorenzo Moretti · DeaMoneta
 
 Transcribe a coin legend, find a monogram by catalogue number and carry the result from a research database into print or a web page.
 
-**Version 1.0.0** · [Try the keyboard and search the repertory](https://www.deamoneta.com/legendae) · [Download the fonts and guide](https://www.deamoneta.com/fonts/legendae/Legendae-1.0.0.zip)
+**Version 1.1.0** · [Try the keyboard and search the repertory](https://www.deamoneta.com/legendae) · [Download the fonts and guide](https://www.deamoneta.com/fonts/legendae/Legendae-1.1.0.zip)
 
 [Italian guide](LEGGIMI.md) · [Specimen PDF](Catalogo.pdf) · [Character table](Simboli.csv) · [Citation](CITATION.cff)
 
@@ -15,7 +15,11 @@ Transcribe a coin legend, find a monogram by catalogue number and carry the resu
 
 Download the repository ZIP, extract it and open [Tastiera.html](Tastiera.html) locally. The keyboard works offline. Open **Roman Republic** to find Latin ligatures by spelling or first RRC example. Select **Hellenistic → Alexander · Price**, search for monogram **119** and insert it alongside ΑΛΕΞΑΝΔΡΟΥ. Use **Copia legenda** to paste into a document and **Salva con ID** to keep an archival JSON copy.
 
-Install the [TrueType fonts](font/) for desktop publishing. Enable standard ligatures and keep letter spacing at its default.
+Install the six [TrueType fonts](font/) for desktop publishing. If version 1.0 is already installed, add only the three `-Bold.ttf` files. The Regular files are unchanged. Select Bold in your application or set `font-weight: 700` on the web. See page 50 of the specimen for a comparison.
+
+**Grassetto** toggles the keyboard preview, results and selected sign. Clipboard text and JSON keep the same characters and identifiers. Apply the desired weight in the destination document.
+
+Enable standard ligatures and keep letter spacing at its default.
 
 | Family | Use |
 | --- | --- |
@@ -27,7 +31,7 @@ For the web, keep the [web directory](web/) together and load its stylesheet.
 
 ```html
 <link rel="stylesheet" href="web/legendae.css">
-<span class="legenda crawford">M&#x0361;A</span>
+<span class="legenda crawford" style="font-weight:700">M&#x0361;A</span>
 <span class="legenda" lang="grc">ΑΛΕΞΑΝΔΡΟΥ</span>
 ```
 
@@ -49,7 +53,7 @@ Coverage is selective. Price 66 and Bopearachchi 174v lack usable source drawing
 
 ## Cite Legendae
 
-Moretti, Lorenzo. *Legendae. An Open Typeface and Repertory of Ancient Numismatic Symbols and Monograms*. Version 1.0.0, DeaMoneta. https://github.com/DeaMoneta/Legendae
+Moretti, Lorenzo. *Legendae. An Open Typeface and Repertory of Ancient Numismatic Symbols and Monograms*. Version 1.1.0, DeaMoneta. https://github.com/DeaMoneta/Legendae
 
 Please include the catalogue and sign identifiers used in your publication. Use **Legendae** for searches and citations. **LEGENDÆ** is the wordmark.
 

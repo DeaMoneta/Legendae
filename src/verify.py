@@ -48,15 +48,32 @@ def check_joins(font):
         valid(len(list(simple.contours))==len(contours) and abs(simple.area-path.area)<5,
               'Sovrapposizioni: '+text)
 
-baseline={}
-for face in ['Legendae','Legendae-Crawford','Legendae-Symbols']:
- for path in [Path('font',face+'.ttf'),Path('web',face+'.woff2')]:
+for bold in (False,True):
+ baseline={}
+ for base in ['Legendae','Legendae-Crawford','Legendae-Symbols']:
+  face=base+('-Bold' if bold else '')
+  regular=TTFont(ROOT/'font'/(base+'.ttf'))
+  for path in [Path('font',face+'.ttf'),Path('web',face+'.woff2')]:
     result=ots.sanitize(str(path),capture_output=True)
     valid(result.returncode==0 and not result.stderr,result.stderr)
     f=TTFont(path);cmap=f.getBestCmap()
-    valid(f['OS/2'].fsType==0 and f['head'].fontRevision==1,face)
+    valid(f['OS/2'].fsType==0 and abs(f['head'].fontRevision-(1.1 if bold else 1))<0.0001,face)
     valid({i for i in cmap if 0xe000<=i<=0xf8ff}==set(map(ord,ids.values())) and not reserved.intersection(cmap),'Codice riservato visibile')
+    valid(regular.getBestCmap()==cmap,face)
+    valid(f['OS/2'].usWeightClass==(700 if bold else 400),face)
+    valid(f['name'].getDebugName(1)==regular['name'].getDebugName(1),face)
+    valid(f['name'].getDebugName(2)==('Bold' if bold else 'Regular'),face)
+    valid(bool(f['head'].macStyle&1)==bool(f['OS/2'].fsSelection&32)==bold,face)
     gs=f.getGlyphSet()
+    if bold:
+        rg=regular.getGlyphSet()
+        for key in [cmap[ord(ch)] for ch in ids.values()]+[k for k in gs.keys() if k.startswith('nexus')]:
+            areas=[]
+            for src in (rg,gs):
+                pen=AreaPen(src)
+                src[key].draw(pen)
+                areas.append(abs(pen.value))
+            valid(areas[1]>areas[0],(face,key,areas))
     for ident,ch in ids.items():
         if path.suffix=='.ttf':
             pen=AreaPen(gs)
@@ -66,10 +83,10 @@ for face in ['Legendae','Legendae-Crawford','Legendae-Symbols']:
         valid(glyph.numberOfContours>0 and glyph.yMax-glyph.yMin>40 and glyph.xMax-glyph.xMin>15,ident)
         sig=(tuple(glyph.coordinates),tuple(glyph.endPtsOfContours),tuple(v&1 for v in glyph.flags),f['hmtx'][cmap[ord(ch)]])
         valid(baseline.setdefault(ident,sig)==sig,ident)
-    if face!='Legendae-Symbols':
+    if base!='Legendae-Symbols':
         check_joins(f)
         with tempfile.TemporaryDirectory() as tmp:
             dest=Path(tmp,'test.ttf');f.flavor=None;f.save(dest)
             check(dest,cmap)
     print(path,len(cmap),'codici, OTS OK, registro OK')
-print(len(ids),'segni invarianti fra i 6 font.',len(rows),'legende RRC, 1015 nessi, 89 sequenze OK.')
+print(len(ids),'segni invarianti fra le tre famiglie per ciascun peso.',len(rows),'legende RRC, 1015 nessi, 89 sequenze OK.')

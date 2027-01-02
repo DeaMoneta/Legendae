@@ -3,7 +3,7 @@ import CoreGraphics
 import CoreText
 let cwd=URL(fileURLWithPath:FileManager.default.currentDirectoryPath)
 func url(_ s:String)->URL{cwd.appendingPathComponent(s)}
-let files=["Legendae","Legendae-Crawford","Legendae-Symbols"]
+let files=["Legendae","Legendae-Crawford","Legendae-Symbols","Legendae-Bold","Legendae-Crawford-Bold","Legendae-Symbols-Bold"]
 let bases=files.map{CGFont(CGDataProvider(url:url("font/"+$0+".ttf") as CFURL)!)!}
 func face(_ ix:Int,_ sz:CGFloat)->CTFont{CTFontCreateWithGraphicsFont(bases[ix],sz,nil,nil)}
 func line(_ text:String,_ ft:CTFont)->CTLine {
@@ -11,13 +11,13 @@ func line(_ text:String,_ ft:CTFont)->CTLine {
  return CTLineCreateWithAttributedString(NSAttributedString(string:text,attributes:attrs))
 }
 let seq=try String(contentsOf:url("nessi.txt"),encoding:.utf8).split(whereSeparator:{$0.isWhitespace})
-for i in 0...1 {
+for i in [0,1,3,4] {
  let font=face(i,20)
  let failures=seq.filter{CTLineGetGlyphCount(line(String($0),font)) != 1}
  print(CTFontCopyPostScriptName(font),seq.count-failures.count,"/",seq.count,"nessi",failures.prefix(5))
 }
 let reg=try JSONDecoder().decode([String:String].self,from:Data(contentsOf:url("registro.json")))
-for ix in 0...2 {
+for ix in 0...5 {
  let font=face(ix,20)
  let chars=reg.values.map{UInt16($0.dropFirst(2),radix:16)!}
  var glyphs=[CGGlyph](repeating:0,count:chars.count)
@@ -26,7 +26,7 @@ for ix in 0...2 {
  print(files[ix],glyphs.count,"codici privati")
 }
 var rect=CGRect(x:0,y:0,width:595,height:842)
-let ctx=CGContext(url("Catalogo.pdf") as CFURL,mediaBox:&rect,[kCGPDFContextTitle:"Legendae 1.0 · Repertorio dei segni",kCGPDFContextAuthor:"Lorenzo Moretti · DeaMoneta"] as CFDictionary)!
+let ctx=CGContext(url("Catalogo.pdf") as CFURL,mediaBox:&rect,[kCGPDFContextTitle:"Legendae 1.1 · Repertorio dei segni",kCGPDFContextAuthor:"Lorenzo Moretti · DeaMoneta"] as CFDictionary)!
 let ink=CGColor(red:0.085,green:0.20,blue:0.18,alpha:1),rust=CGColor(red:0.53,green:0.27,blue:0.15,alpha:1)
 func label(_ s:String,_ x:CGFloat,_ y:CGFloat,_ size:CGFloat,_ ix:Int=0,_ color:CGColor=ink,_ center:Bool=false,_ maxWidth:CGFloat=510){
  if s.isEmpty{return}
@@ -41,7 +41,7 @@ func rule(_ y:CGFloat){
 var page=0
 func start(_ title:String,_ desc:String){
  page+=1;ctx.beginPDFPage(nil);ctx.textMatrix = .identity
- label("DEAMONETA    /    LEGENDÆ     1.0",40,799,9,1,rust)
+ label("DEAMONETA    /    LEGENDÆ     1.1",40,799,9,1,rust)
  label(String(format:"%02d",page),529,799,10)
  rule(786);label(title,40,750,26);label(desc,40,728,10,1)
 }
@@ -86,5 +86,23 @@ for group in list {
  end(title=="Unicode" ? "Il cerchio tratteggiato segnala un carattere combinante. Gli spazi e i controlli sono indicati per nome.":"DeaMoneta Legendae    /    Per le varianti, i dati di fonte e le associazioni di catalogo vedi Simboli.csv.")
  }
 }
+start("Regular e Bold","Stesso testo nei due pesi   /   In ogni coppia il grassetto è sulla seconda riga")
+for (i,title) in ["LEGENDÆ","CRAWFORD","SYMBOLS"].enumerated(){
+ let y=CGFloat(678-i*206)
+ label(title,40,y,11,1,rust)
+ rule(y-13)
+ for weight in 0...1 {
+  let baseline=y-68-CGFloat(weight*65)
+  label(weight==0 ? "Regular" : "Bold",40,baseline,11,1)
+  if i<2 {
+   label("P·BLAS   M͡A͡R   R͡O͡M͡A   T͡A͡M͡P   Α͡Ρ   Μ͡Η   Π͡Ρ",112,baseline,31,i+weight*3,ink,false,438)
+  } else {
+   for (j,v) in [0xe900,0xe90a,0xe954,0xec23,0xec29,0xef00,0xef12,0xef47].enumerated(){
+    label(String(UnicodeScalar(v)!),136+CGFloat(j)*55,baseline,36,2+weight*3,ink,true,49)
+   }
+  }
+ }
+}
+end("Installa entrambi i pesi della famiglia scelta. La codifica rimane identica passando da Regular a Bold.")
 ctx.closePDF()
 print(page,"pagine")

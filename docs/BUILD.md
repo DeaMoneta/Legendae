@@ -17,6 +17,10 @@ pdftoppm -f 1 -l 1 -singlefile -scale-to 850 -png Catalogo.pdf assets/preview
 
 The last command uses Poppler. To check the distributed files without rebuilding, run only the verification and Node commands after installing the dependencies. Use `shasum -a 256 -c SHA256.txt` on an unmodified checkout. Timestamps can change after rebuilding.
 
+## Version 1.1.0
+
+Run `python src/bold.py` to build just the three Bold styles from the released Regular fonts. The full build also runs this step. Bold uses outline expansion with a limited mitre, overlap removal and per-glyph counter checks. The circled Price devices at U+EC23–U+EC2A are inset before weighting. Dense signs gain less weight to preserve their internal spaces. All three families share the registered Bold outlines. The verifier checks style linking, identical character maps, increased ink area of each registered sign and ligature, and shaping across both weights. The PDF adds a comparison on page 50.
+
 ## Review baseline for 1.0.0
 
 - All six TTF and WOFF2 files passed OpenType Sanitizer. The two text faces each map 3,331 characters and Symbols maps 1,721.
